@@ -1,0 +1,35 @@
+# Configuración baseline del experimento.
+# Persona B y C iteran sobre esto.
+
+market:
+  n_steps: 1000
+  tick_size: 0.01
+  fee_rate: 0.0          # Iteración 1: subir si hay arbitrajes triviales
+  max_inventory: 100
+  initial_cash: 10000.0
+  initial_mid_price: 100.0
+  seed: 42
+
+background_agents:
+  noise_traders: 5
+  market_makers: 1
+  momentum_traders: 1
+  mean_reversion_traders: 1
+
+training:
+  algorithm: ppo
+  total_timesteps: 100000
+  learning_rate: 0.0003
+  n_steps: 2048
+  batch_size: 64
+  n_epochs: 10
+  gamma: 0.99
+  ent_coef: 0.01         # Iteración 2: subir si agente no explora suficiente
+  feature_window: 20
+  inventory_penalty: 0.01  # Iteración 2: ajustar
+
+tournament:
+  n_seeds: 10
+  n_steps_per_episode: 1000
+  n_parallel_workers: 4
+  output_dir: results/baseline/
